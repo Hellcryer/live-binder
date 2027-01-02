@@ -35,7 +35,7 @@ footer{padding:20px;display:flex;gap:24px;font-size:15px}footer a{color:var(--di
         return msg(r.status===429?'Zu viele Versuche. Warte 15 Minuten.':pw==null?(token?'Das Passwort wurde geändert. Gib das neue ein.':'Diese Seite ist privat.'):'Das Passwort stimmt nicht.',pw!=null||r.status===429);
       }
       if(!r.ok)throw 0;
-      const d=await r.json(), a=await fetch('app.bin?v=8d9c5ddd7dde');if(!a.ok)throw 0;
+      const d=await r.json(), a=await fetch('app.bin?v=34946c6cf986');if(!a.ok)throw 0;
       const raw=new Uint8Array(await a.arrayBuffer()), key=await crypto.subtle.importKey('raw',Uint8Array.from(atob(d.key),c=>c.charCodeAt(0)),'AES-GCM',false,['decrypt']);
       const html=new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:raw.slice(0,12)},key,raw.slice(12)));
       try{localStorage.setItem(K,d.token)}catch(e){}
